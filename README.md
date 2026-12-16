@@ -7,7 +7,7 @@ no local server to run — push to `main` and Mockend serves the update.
 
 **Base URL:** [https://mockend.com/api/sabbirhossainc/server](https://mockend.com/api/sabbirhossainc/server)
 
-**API Explorer:** [https://raw.githack.com/sabbirhossainc/server/main/docs/index.html](https://raw.githack.com/sabbirhossainc/server/main/docs/index.html) — interactive page with live responses and the deployed `mockend.yml` config.
+**API Explorer:** [https://raw.githack.com/sabbirhossainc/server/main/docs/index.html](https://raw.githack.com/sabbirhossainc/server/main/docs/index.html) — interactive page with live endpoint responses.
 
 ## Live endpoints
 

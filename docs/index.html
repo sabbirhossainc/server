@@ -4,7 +4,7 @@
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <title>Mock API Explorer — sabbirhossainc/server</title>
-<meta name="description" content="Interactive explorer for the Mockend mock API: live endpoints, sample responses, and the deployed mockend.yml config." />
+<meta name="description" content="Interactive explorer for the Mockend mock API: live endpoints and sample responses." />
 <style>
   :root {
     --bg: #f6f7f9; --card: #ffffff; --text: #1a1d23; --muted: #5b6472;
@@ -62,12 +62,11 @@
   .count { margin-left: auto; font-size: 12px; color: var(--muted); }
   .card p { margin: 0; color: var(--muted); font-size: 14px; }
   .actions { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 2px; }
-  pre.result, pre.config {
+  pre.result {
     background: var(--code-bg); color: var(--code-text); border-radius: 8px;
     padding: 12px 14px; font: 12.5px/1.6 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
     overflow: auto; max-height: 380px; margin: 4px 0 0;
   }
-  pre.config { max-height: none; }
   .tk { color: var(--tk); } .ts { color: var(--ts); } .tn { color: var(--tn); } .tb { color: var(--tb); }
   .err { color: #fca5a5; }
   footer { margin-top: 48px; color: var(--muted); font-size: 14px; border-top: 1px solid var(--border); padding-top: 16px; }
@@ -94,10 +93,6 @@
   <div class="grid" id="endpoints"></div>
   <noscript><p>Enable JavaScript to try live requests, or open the raw API links above.</p></noscript>
 
-  <h2>Deployed configuration (<code>mockend.yml</code>)</h2>
-  <p class="sub">Fetched live from this repository — always matches what Mockend is serving.</p>
-  <pre class="config" id="configView">Loading config…</pre>
-
   <footer>
     Powered by <a href="https://mockend.com" target="_blank" rel="noopener">Mockend</a> ·
     <a href="https://mockend.com/docs/rest" target="_blank" rel="noopener">REST docs</a> ·
@@ -108,7 +103,6 @@
 
 <script>
   var API_BASE = 'https://mockend.com/api/sabbirhossainc/server';
-  var CONFIG_URL = 'https://raw.githubusercontent.com/sabbirhossainc/server/main/mockend.yml';
   var ENDPOINTS = [
     { path: '/posts',     desc: 'Blog posts (generated)',        count: 10 },
     { path: '/posts/1',   desc: 'Single post',                   count: 1 },
@@ -196,17 +190,6 @@
     copyText(API_BASE, e.currentTarget);
   });
 
-  var cfg = document.getElementById('configView');
-  fetch(CONFIG_URL)
-    .then(function (res) {
-      if (!res.ok) throw new Error('HTTP ' + res.status);
-      return res.text();
-    })
-    .then(function (text) { cfg.textContent = text; })
-    .catch(function () {
-      cfg.innerHTML = 'Could not load the config. View it on GitHub: ' +
-        '<a href="https://github.com/sabbirhossainc/server/blob/main/mockend.yml" target="_blank" rel="noopener">mockend.yml</a>';
-    });
 </script>
 </body>
 </html>
