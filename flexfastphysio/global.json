@@ -1,0 +1,101 @@
+{
+  "sitename": "flex fast physio",
+  "phone": "+44 747 473 0285",
+  "sitedomain": "flexfastphysio.co.uk",
+  "logo": "https://res.cloudinary.com/dci00bjtd/image/upload/f_auto,q_auto/v1/images/logo_bbeuz2",
+  "devinfo": "https://github.com/sabbirhossainc",
+  "homecards": [
+    {
+      "url": "https://res.cloudinary.com/dci00bjtd/image/upload/f_auto,q_auto/card-1_f1php3",
+      "alt": "card-1",
+      "heading": "tendon clinic",
+      "body": "Here at flex fast physio has a specialist clinic for tendon issues, including repetitive strain, tendonitis, plantar fasciitis, tennis elbow and other related tendon issues. The umbrella term for these problems is ‘tendinopathies’ or ‘fasciopathies’. They are often treated with specific loading exercises, sometimes with massage or other manual therapy and when needed with Shockwave Therapy. All of these approaches are provided by our physiotherapy team who are specially trained in diagnosing and treating tendon issues.",
+      "href": "/tendon-clinic"
+    },
+    {
+      "url": "https://res.cloudinary.com/dci00bjtd/image/upload/f_auto,q_auto/card-2_tju8gh",
+      "alt": "card-2",
+      "heading": "soft tissue massage",
+      "body": "Specific Soft Tissue Massage (SSTM), Deep Soft Tissue Massage (DSTM),   and Myofascial Release (MFR) are treatment techniques widely used by physiotherapists aimed at assessing the soft tissues of the body and treating them accordingly through hands on treatment.Specific Soft Tissue Massage is a specific type of massage.  It aims to; relax muscles, decrease spasms and relieve muscle tension improve the healing time of strained muscular tissue by increasing the blood circulation and lymph flow reduced the inflammation of joints and heart rate improve joint range of motion and flexibility increase endorphins and strengthen the immune system There are several types of SSTM.",
+      "href": "/soft-tissue-massage"
+    },
+    {
+      "url": "https://res.cloudinary.com/dci00bjtd/image/upload/f_auto,q_auto/card-3_sfn9go",
+      "alt": "card-3",
+      "heading": "musculoskeletal",
+      "body": "Musculoskeletal physiotherapy will focus on the biomechanical and structural rehabilitation of the client. With targeted goals to maximise the individual’s functional movement so they can return to normal daily activities. This type of therapy is most commonly used to address accidental injuries, sports injuries and resolving physical impairment due to lifestyle and ageing.",
+      "href": "/musculoskeletal"
+    }
+  ],
+  "bannerimages": [
+    {
+      "src": "https://res.cloudinary.com/dci00bjtd/image/upload/f_auto,q_auto/v1/images/banner-1_ybcq4q",
+      "addClass": "object-center",
+      "alt": "First"
+    },
+    {
+      "src": "https://res.cloudinary.com/dci00bjtd/image/upload/f_auto,q_auto/v1/images/banner-2_oi2bxk",
+      "addClass": "object-center",
+      "alt": "Second"
+    },
+    {
+      "src": "https://res.cloudinary.com/dci00bjtd/image/upload/f_auto,q_auto/v1/images/banner-3_dhstdg",
+      "addClass": "object-center",
+      "alt": "Third"
+    },
+    {
+      "src": "https://res.cloudinary.com/dci00bjtd/image/upload/f_auto,q_auto/v1/images/banner-4_cikgrk",
+      "addClass": "object-center",
+      "alt": "Fourth"
+    },
+    {
+      "src": "https://res.cloudinary.com/dci00bjtd/image/upload/f_auto,q_auto/v1/images/banner-5_mql52r",
+      "addClass": "object-bottom",
+      "alt": "Five"
+    }
+  ],
+  "testimonials": [
+    {
+      "url": "https://res.cloudinary.com/dpaazjo3z/image/upload/f_auto,q_auto/v1/asset/testimonial-1",
+      "author": "ALPER KAMU",
+      "authorpost": "UI Develeoper",
+      "body": "Edison bulb retro cloud bread echo park, helvetica stumptown taiyaki taxidermy 90's cronut +1 kinfolk. Single-origin coffee ennui shaman taiyaki vape DIY tote bag drinking vinegar cronut adaptogen squid fanny pack vaporware."
+    },
+    {
+      "url": "https://res.cloudinary.com/dpaazjo3z/image/upload/f_auto,q_auto/v1/asset/testimonial-2",
+      "author": "HENRY LETHAM",
+      "authorpost": "CTO",
+      "body": "Edison bulb retro cloud bread echo park, helvetica stumptown taiyaki taxidermy 90's cronut +1 kinfolk. Single-origin coffee ennui shaman taiyaki vape DIY tote bag drinking vinegar cronut adaptogen squid fanny pack vaporware."
+    },
+    {
+      "url": "https://res.cloudinary.com/dpaazjo3z/image/upload/f_auto,q_auto/v1/asset/testimonial-3",
+      "author": "HOLDEN CAULFIELD",
+      "authorpost": "Product Designer",
+      "body": "Edison bulb retro cloud bread echo park, helvetica stumptown taiyaki taxidermy 90's cronut +1 kinfolk. Single-origin coffee ennui shaman taiyaki vape DIY tote bag drinking vinegar cronut adaptogen squid fanny pack vaporware."
+    }
+  ],
+  "buletins": [
+    {
+      "bulletname": "*Special Offer:",
+      "bulletin": "📢 £5 OFF Your First Booking This August! 🎉"
+    },
+    {
+      "bulletname": "*Special Offer:",
+      "bulletin": "📢 £5 OFF Your First Booking This August! 🎉"
+    }
+  ],
+  "marquees": [
+    {
+      "url": "https://res.cloudinary.com/dci00bjtd/image/upload/f_auto,q_auto/hcpc-logo-new_ofgt6j",
+      "link": "https://www.hcpc-uk.org/"
+    },
+    {
+      "url": "https://res.cloudinary.com/dci00bjtd/image/upload/f_auto,q_auto/Physio-First-Logo-Blue-300x281_n7odkq",
+      "link": "https://www.physiofirst.org.uk/"
+    },
+    {
+      "url": "https://res.cloudinary.com/dci00bjtd/image/upload/f_auto,q_auto/new_logo_300_yivhtf",
+      "link": "https://www.csp.org.uk/"
+    }
+  ]
+}

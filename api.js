@@ -16,3 +16,14 @@ export const getComments = () => get(`${API_URL}/comments`);
 export const getItems = () => get(`${API_URL}/items`);
 export const getBlogs = () => get(`${API_URL}/blogs`);
 export const getJobs = () => get(`${API_URL}/jobs`);
+
+// FlexfastPhysio endpoints: static JSON files (flexfastphysio/*.json), served
+// as-is so nested objects/arrays are preserved. Mockend cannot serve nested
+// data or /flexfastphysio/* paths — see README. Static-host alternative:
+// https://cdn.jsdelivr.net/gh/sabbirhossainc/server@main/flexfastphysio
+export const FLEXFASTPHYSIO_API_URL =
+  'https://raw.githack.com/sabbirhossainc/server/main/flexfastphysio';
+
+export const getFlexfastGlobal = () => get(`${FLEXFASTPHYSIO_API_URL}/global.json`);
+export const getFlexfastPhysioblogs = () => get(`${FLEXFASTPHYSIO_API_URL}/physioblogs.json`);
+export const getFlexfastFaqs = () => get(`${FLEXFASTPHYSIO_API_URL}/faqs.json`);
