@@ -2,4 +2,4 @@
     hasMany: [Global, Physioblog, Faq]
     fake:
       _count: 1
-      sitename: { oneOfString: ["flex fast physio"] }
+      sitename: name

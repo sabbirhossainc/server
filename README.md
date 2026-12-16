@@ -44,12 +44,13 @@ Faq]` in `templates/Flexfastphysio.yml`); each child `belongsTo: [Flexfastphysio
 `global` object as a 1-record collection), `db/Physioblog.json` (64 records),
 and `db/Faq.json` (2 records).
 
-Mockend constraints that shape the REST surface (verified — Mockend has no
-`/flexfastphysio/*` path prefix and rejects non-scalar `data:` fields):
+Mockend constraints that shape the REST surface (verified):
 
 - Endpoints are the flat model routes in the table above; nesting is via the
-  parent relation — GraphQL `flexfastphysio { physioblogs { … } }`, or filter
-  children with `?flexfastphysioId_eq=1`.
+  parent relation. Relations add flat FK filters, e.g. `?flexfastphysioId_eq=1`
+  to fetch children of a given parent.
+- GraphQL has **no nested field** access on `Flexfastphysio` or its children
+  (the `__type` introspection above confirms only `id` and `sitename` fields).
 - Nested objects/arrays are served as **JSON strings** (the sync script
   stringifies them whole for these models): `blogbody`, `blogheading`,
   `faqitems`, `homecards`, … must be `JSON.parse`d client-side. The
