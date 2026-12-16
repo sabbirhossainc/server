@@ -11,31 +11,28 @@ hello Odin!
 
 ## Mock API
 
-Two backends:
+Everything is hosted by Mockend from `mockend.yml` — no local server needed.
 
-| Data | Base URL | Endpoints |
-|------|----------|-----------|
-| Generated (`mockend.yml`) | `https://mockend.com/api/sabbirhossainc/server` | `/posts`, `/comments` |
-| Custom (`db.json`) | `http://localhost:3001` | `/Items`, `/blogs`, `/jobs` |
+Base URL: `https://mockend.com/api/sabbirhossainc/server`
 
-### Run the custom endpoints
+| Data | Endpoints |
+|------|-----------|
+| Generated posts and comments (`fake`) | `/posts`, `/posts/:id`, `/comments` |
+| Food items (`data`) | `/items`, `/items/:id` |
+| Blogs (`data`) | `/blogs`, `/blogs/:id` |
+| Jobs (`data`) | `/jobs`, `/jobs/:id` |
 
-```bash
-npm install
-npm start
-```
-
-Then use `api.js` in the frontend:
+Use `api.js` in the frontend:
 
 ```js
 import { getPosts, getComments, getItems, getBlogs, getJobs } from './api.js';
 
-const posts = await getPosts();     // Mockend
-const items = await getItems();     // local db.json
+const posts = await getPosts();
+const items = await getItems();
 ```
 
 Notes:
 
-- Mockend accepts writes but does not persist them; every request starts from the same generated dataset.
-- If you ever want the custom data hosted too, Mockend supports a `data:` key per model in `mockend.yml` — paste records there and they are served from the same base URL.
-
+- Edit the `data:` sections in `mockend.yml` to change the custom records; push to `main` and Mockend serves the update.
+- `db.json` is kept as the original data snapshot but is not read by Mockend.
+- Mockend accepts writes but does not persist them; every request starts from the same dataset.

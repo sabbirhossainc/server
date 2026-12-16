@@ -1,9 +1,5 @@
-// Two backends, one helper.
-// Generated data (mockend.yml) is hosted by Mockend.
-// Custom data (db.json) is served locally by json-server.
-
-export const MOCKEND_URL = 'https://mockend.com/api/sabbirhossainc/server';
-export const LOCAL_URL = 'http://localhost:3001';
+// Every endpoint is hosted by Mockend.
+export const API_URL = 'https://mockend.com/api/sabbirhossainc/server';
 
 const get = (url) =>
   fetch(url).then((res) => {
@@ -11,12 +7,12 @@ const get = (url) =>
     return res.json();
   });
 
-// Generated endpoints (mockend.yml)
-export const getPosts = () => get(`${MOCKEND_URL}/posts`);
-export const getPost = (id) => get(`${MOCKEND_URL}/posts/${id}`);
-export const getComments = () => get(`${MOCKEND_URL}/comments`);
+// Generated endpoints (mockend.yml `fake` config)
+export const getPosts = () => get(`${API_URL}/posts`);
+export const getPost = (id) => get(`${API_URL}/posts/${id}`);
+export const getComments = () => get(`${API_URL}/comments`);
 
-// Custom endpoints (db.json, run `npm start` first)
-export const getItems = () => get(`${LOCAL_URL}/Items`);
-export const getBlogs = () => get(`${LOCAL_URL}/blogs`);
-export const getJobs = () => get(`${LOCAL_URL}/jobs`);
+// Custom data endpoints (mockend.yml `data` config)
+export const getItems = () => get(`${API_URL}/items`);
+export const getBlogs = () => get(`${API_URL}/blogs`);
+export const getJobs = () => get(`${API_URL}/jobs`);
