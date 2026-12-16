@@ -7,8 +7,7 @@
     "node": ">=18"
   },
   "scripts": {
-    "sync": "node scripts/sync-mockend.js",
-    "sync-flexfastphysio": "node scripts/sync-flexfastphysio.js"
+    "sync": "node scripts/sync-mockend.js"
   },
   "devDependencies": {
     "js-yaml": "^5.6.0"

@@ -12,6 +12,11 @@ const CONFIG = {
   output: 'mockend.yml',
   arrayJoiner: ', ', // arrays -> comma-separated string (Mockend rejects array fields in data)
   dropKeys: ['id'], // Mockend assigns sequential ids 1..N itself
+  // FlexfastPhysio models (from flexfastphysio-server db.json): nested
+  // objects/arrays are JSON-stringified whole so clients can JSON.parse them
+  // back losslessly (comma-joining object arrays would be unparseable).
+  flexModels: ['Faq', 'Global', 'Physioblog'],
+  flexParent: 'Flexfastphysio', // flex models belongTo this parent model
 };
 
 const root = path.join(__dirname, '..');
@@ -21,14 +26,17 @@ function fail(msg) {
   process.exit(1);
 }
 
-function transformRecord(rec) {
+function transformRecord(rec, model) {
+  const flex = CONFIG.flexModels.includes(model);
   const out = {};
   for (const [k, v] of Object.entries(rec)) {
     if (CONFIG.dropKeys.includes(k)) continue;
     if (Array.isArray(v)) {
-      out[k] = v
-        .map((x) => (x !== null && typeof x === 'object' ? JSON.stringify(x) : String(x)))
-        .join(CONFIG.arrayJoiner);
+      out[k] = flex
+        ? JSON.stringify(v)
+        : v
+            .map((x) => (x !== null && typeof x === 'object' ? JSON.stringify(x) : String(x)))
+            .join(CONFIG.arrayJoiner);
     } else if (v !== null && typeof v === 'object') {
       out[k] = JSON.stringify(v);
     } else {
@@ -41,7 +49,9 @@ function transformRecord(rec) {
 const fmt = (v) => (typeof v === 'string' ? JSON.stringify(v) : String(v));
 
 function emitDataModel(name, records) {
-  const lines = [`  ${name}:`, '    fake:', `      _count: ${records.length}`, '    data:'];
+  const lines = [`  ${name}:`];
+  if (CONFIG.flexModels.includes(name)) lines.push(`    belongsTo: [${CONFIG.flexParent}]`);
+  lines.push('    fake:', `      _count: ${records.length}`, '    data:');
   for (const rec of records) {
     const entries = Object.entries(rec);
     if (entries.length === 0) {
@@ -90,7 +100,7 @@ function main() {
     if (!Array.isArray(records)) {
       fail(`db/${f}: top level must be a JSON array of records`);
     }
-    const transformed = records.map(transformRecord);
+    const transformed = records.map((rec) => transformRecord(rec, model));
     blocks.push(emitDataModel(model, transformed));
     summary[model] = transformed.length;
   }

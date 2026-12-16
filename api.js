@@ -17,13 +17,30 @@ export const getItems = () => get(`${API_URL}/items`);
 export const getBlogs = () => get(`${API_URL}/blogs`);
 export const getJobs = () => get(`${API_URL}/jobs`);
 
-// FlexfastPhysio endpoints: static JSON files (flexfastphysio/*.json), served
-// as-is so nested objects/arrays are preserved. Mockend cannot serve nested
-// data or /flexfastphysio/* paths — see README. Static-host alternative:
-// https://cdn.jsdelivr.net/gh/sabbirhossainc/server@main/flexfastphysio
-export const FLEXFASTPHYSIO_API_URL =
-  'https://raw.githack.com/sabbirhossainc/server/main/flexfastphysio';
+// FlexfastPhysio endpoints (Mockend models, nested under the Flexfastphysio
+// parent model — see README). Mockend rejects array/object fields in `data:`,
+// so nested values are served as JSON strings; the helpers below parse them
+// back into objects/arrays. Raw values remain available via the base helpers.
+export const getFlexfastphysio = () => get(`${API_URL}/flexfastphysios/1`);
+export const getGlobals = () => get(`${API_URL}/globals`);
+export const getPhysioblogsRaw = () => get(`${API_URL}/physioblogs`);
+export const getFaqsRaw = () => get(`${API_URL}/faqs`);
 
-export const getFlexfastGlobal = () => get(`${FLEXFASTPHYSIO_API_URL}/global.json`);
-export const getFlexfastPhysioblogs = () => get(`${FLEXFASTPHYSIO_API_URL}/physioblogs.json`);
-export const getFlexfastFaqs = () => get(`${FLEXFASTPHYSIO_API_URL}/faqs.json`);
+const parseNestedFields = (rec) =>
+  Object.fromEntries(
+    Object.entries(rec).map(([k, v]) => {
+      if (typeof v !== 'string' || !(v.startsWith('{') || v.startsWith('['))) return [k, v];
+      try {
+        return [k, JSON.parse(v)];
+      } catch {
+        return [k, v];
+      }
+    })
+  );
+
+export const getGlobal = async () => parseNestedFields((await getGlobals())[0]);
+export const getPhysioblogs = async () =>
+  (await getPhysioblogsRaw()).map(parseNestedFields);
+export const getPhysioblog = async (id) =>
+  parseNestedFields(await get(`${API_URL}/physioblogs/${id}`));
+export const getFaqs = async () => (await getFaqsRaw()).map(parseNestedFields);

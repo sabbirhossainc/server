@@ -80,8 +80,9 @@
     <p class="sub">
       Interactive docs for the hosted Mockend API of
       <a href="https://github.com/sabbirhossainc/server">sabbirhossainc/server</a>.
-      Generated posts/comments plus custom data (items, blogs, jobs) maintained in
-      <code>db/*.json</code> and synced into <code>mockend.yml</code>.
+      Generated posts/comments plus custom data (items, blogs, jobs, FlexfastPhysio
+      globals/physioblogs/faqs) maintained in <code>db/*.json</code> and synced into
+      <code>mockend.yml</code>.
     </p>
     <div class="base-row">
       <div class="base-url"><a href="https://mockend.com/api/sabbirhossainc/server" target="_blank" rel="noopener">https://mockend.com/api/sabbirhossainc/server</a></div>
@@ -113,7 +114,14 @@
     { path: '/blogs',     desc: 'Blog articles (custom data)',   count: 8 },
     { path: '/blogs/1',   desc: 'Single blog',                   count: 1 },
     { path: '/jobs',      desc: 'Job listings (custom data)',    count: 6 },
-    { path: '/jobs/1',    desc: 'Single job',                    count: 1 }
+    { path: '/jobs/1',    desc: 'Single job',                    count: 1 },
+    { path: '/flexfastphysios', desc: 'FlexfastPhysio parent model', count: 1 },
+    { path: '/globals',   desc: 'FlexfastPhysio site global config', count: 1 },
+    { path: '/globals/1', desc: 'Single global config',          count: 1 },
+    { path: '/physioblogs', desc: 'FlexfastPhysio blog articles (nested fields are JSON strings)', count: 64 },
+    { path: '/physioblogs/1', desc: 'Single physio blog',        count: 1 },
+    { path: '/faqs',      desc: 'FlexfastPhysio FAQ groups (nested fields are JSON strings)', count: 2 },
+    { path: '/faqs/1',    desc: 'Single FAQ group',              count: 1 }
   ];
 
   function esc(s) {
