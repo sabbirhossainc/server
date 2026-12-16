@@ -105,6 +105,7 @@
 <script>
   var API_BASE = 'https://mockend.com/api/sabbirhossainc/server';
   var ENDPOINTS = [
+    // --- Original Mockend endpoints ---
     { path: '/posts',     desc: 'Blog posts (generated)',        count: 10 },
     { path: '/posts/1',   desc: 'Single post',                   count: 1 },
     { path: '/comments',  desc: 'Comments (generated)',          count: 25 },
@@ -115,6 +116,7 @@
     { path: '/blogs/1',   desc: 'Single blog',                   count: 1 },
     { path: '/jobs',      desc: 'Job listings (custom data)',    count: 6 },
     { path: '/jobs/1',    desc: 'Single job',                    count: 1 },
+    // --- FlexfastPhysio endpoints (nested under parent model) ---
     { path: '/flexfastphysios', desc: 'FlexfastPhysio parent model', count: 1 },
     { path: '/globals',   desc: 'FlexfastPhysio site global config', count: 1 },
     { path: '/globals/1', desc: 'Single global config',          count: 1 },
@@ -154,7 +156,25 @@
   }
 
   var grid = document.getElementById('endpoints');
+  var lastGroup = '';
   ENDPOINTS.forEach(function (ep) {
+    // determine group key from path
+    var group;
+    if (ep.path.startsWith('/flexfastphysios') || ep.path.startsWith('/globals') || ep.path.startsWith('/physioblogs') || ep.path.startsWith('/faqs')) {
+      group = 'flexphysio';
+    } else {
+      group = 'mockend';
+    }
+    // add group header when category changes
+    if (group !== lastGroup) {
+      var headerCard = document.createElement('div');
+      headerCard.className = 'card';
+      headerCard.innerHTML = '<div class="card-head"><span class="method">GROUP</span></div>' +
+        '<p>' + (group === 'flexphysio' ? 'FlexfastPhysio endpoints' : 'Original Mockend endpoints') + '</p>' +
+        '<div class="actions" style="padding:4px 0;"><span></span></div>';
+      grid.appendChild(headerCard);
+      lastGroup = group;
+    }
     var url = API_BASE + ep.path;
     var card = document.createElement('div');
     card.className = 'card';
