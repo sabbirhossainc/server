@@ -1,0 +1,15 @@
+{
+  "name": "server",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Mockend mock API: db/*.json (custom data) + templates/*.yml (fixed models) -> generated mockend.yml",
+  "engines": {
+    "node": ">=18"
+  },
+  "scripts": {
+    "sync": "node scripts/sync-mockend.js"
+  },
+  "devDependencies": {
+    "js-yaml": "^5.6.0"
+  }
+}
