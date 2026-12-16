@@ -18,7 +18,8 @@ models:
       body: { loremParagraphs: [10, 100] }
       createdAt: { dateTime: [2010-01-01T00:00:00Z, 2020-12-31T23:59:59Z] }
   Item:
-    count: 8
+    fake:
+      _count: 8
     data:
       - Id: "1ac400fd-98bd-46ee-b4e8-d2f983f2bbc2"
         Name: "Cake"
