@@ -5,7 +5,9 @@ is maintained as plain JSON in [`db/`](#repository-structure); a small sync
 script generates the Mockend config (`mockend.yml`) from those files. There is
 no local server to run — push to `main` and Mockend serves the update.
 
-**Base URL:** `https://mockend.com/api/sabbirhossainc/server`
+**Base URL:** [https://mockend.com/api/sabbirhossainc/server](https://mockend.com/api/sabbirhossainc/server)
+
+**API Explorer:** [https://sabbirhossainc.github.io/server/](https://sabbirhossainc.github.io/server/) — interactive page with live responses and the deployed `mockend.yml` config.
 
 ## Live endpoints
 
