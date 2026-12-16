@@ -1,0 +1,12 @@
+{
+  "name": "server",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Mock API: Mockend for generated posts/comments, json-server for custom db.json data",
+  "scripts": {
+    "start": "json-server --watch db.json --port 3001"
+  },
+  "devDependencies": {
+    "json-server": "0.17.4"
+  }
+}
