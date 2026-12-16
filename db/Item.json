@@ -1,7 +1,7 @@
 [
   {
     "Id": "1ac400fd-98bd-46ee-b4e8-d2f983f2bbc2",
-    "Name": "Cake",
+    "Name": "Cake (sync test)",
     "Price": 11,
     "ImageUrl": "images/Cake.jpg",
     "IsPopular": true,
