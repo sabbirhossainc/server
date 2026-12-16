@@ -19,6 +19,11 @@ models:
       createdAt: { dateTime: [2010-01-01T00:00:00Z, 2020-12-31T23:59:59Z] }
   Thing:
     data:
-      - name: "Alice"
-      - name: "Bob"
-      - name: "Carol"
+      - name: "Person 1"
+      - name: "Person 2"
+      - name: "Person 3"
+      - name: "Person 4"
+      - name: "Person 5"
+      - name: "Person 6"
+      - name: "Person 7"
+      - name: "Person 8"
